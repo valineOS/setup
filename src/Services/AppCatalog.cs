@@ -107,13 +107,13 @@ namespace ValineOS.Setup.Services
                 "Connect the PC to a phone for notifications and files.", "Связь ПК с телефоном: уведомления и файлы.", false);
             AddCustom(list, "custom.bbruntime", "bbruntime", "bbruntime",
                 "Required runtime for 10tweaker and FlaxyIDE.", "Требуемая среда для 10tweaker и FlaxyIDE.", false, false,
-                "https://github.com/timinside/bbruntime/releases/latest/bbruntimeSetupOffline.exe", "/silent", null);
+                "https://github.com/timinside/bbruntime/releases/latest/download/bbruntimeSetupOffline.exe", "/silent", null);
             AddCustom(list, "custom.xtweaker", "10tweaker (XTweaker) — Sponsor", "10tweaker (XTweaker) — Спонсор",
                 "Windows tweaks utility by timinside.", "Утилита настроек Windows от timinside.", false, true,
-                "https://github.com/timinside/10tweaker/releases/latest/XTweakerSetup.exe", "/silent", "custom.bbruntime");
+                "https://github.com/timinside/10tweaker/releases/latest/download/XTweakerSetup.exe", "/silent", "custom.bbruntime");
             AddCustom(list, "custom.flaxyide", "FlaxyIDE (BDN) — Sponsor", "FlaxyIDE (BDN) — Спонсор",
                 "FlaxyIDE by timinside (requires BB Runtime).", "FlaxyIDE от timinside (нужен BB Runtime).", false, true,
-                "https://github.com/timinside/FlaxyIDE/releases/latest/FlaxyIDESetup.exe", "/silent", "custom.bbruntime");
+                "https://github.com/timinside/FlaxyIDE/releases/latest/download/FlaxyIDESetup.exe", "/silent", "custom.bbruntime");
             return list;
         }
 
