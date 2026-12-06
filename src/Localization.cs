@@ -100,10 +100,10 @@ namespace ValineOS.Setup
             Add("welcome.ethernetOn", "Ethernet connected", "Ethernet подключён");
             Add("welcome.ethernetOff", "Ethernet is not connected", "Ethernet не подключён");
             Add("welcome.networkName", "Adapter: {0}", "Адаптер: {0}");
-            Add("welcome.check", "Check for updates", "Проверить обновления");
-            Add("welcome.checking", "Searching Windows Update...", "Поиск обновлений Windows...");
-            Add("welcome.updatesFound", "{0} update(s) available.", "Доступно обновлений: {0}.");
-            Add("welcome.noUpdates", "Windows is up to date.", "Windows обновлён.");
+            Add("welcome.check", "Check for setup updates", "Проверить обновления настройки");
+            Add("welcome.checking", "Searching for setup updates...", "Поиск обновлений настройки...");
+            Add("welcome.updatesFound", "Setup update {0} available.", "Доступно обновление настройки {0}.");
+            Add("welcome.noUpdates", "Setup is up to date.", "Настройка обновлена.");
             Add("welcome.checkFailed", "Could not check for updates: {0}", "Не удалось проверить обновления: {0}");
             Add("welcome.installUpdates", "Install updates and restart", "Установить обновления и перезагрузить");
             Add("welcome.updateQueued", "Windows updates will be installed when you apply the settings.", "Обновления Windows будут установлены при применении настроек.");

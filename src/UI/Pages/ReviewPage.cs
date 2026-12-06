@@ -252,9 +252,6 @@ namespace ValineOS.Setup.UI.Pages
             {
                 await Task.Run(delegate { RegistryBackup.CreateBackup(LogSafe); });
 
-                if (State.CompactOs != Probe.CompactOsIsOn)
-                    await Step("CompactOS", delegate { return SystemActions.SetCompactOs(State.CompactOs, LogSafe); });
-
                 if (State.FastStartup != Probe.FastStartupEnabled)
                     await Step("Fast Startup", delegate { return SystemActions.SetFastStartup(State.FastStartup, LogSafe); });
 
@@ -281,6 +278,9 @@ namespace ValineOS.Setup.UI.Pages
                 await InstallApps();
                 if (State.WindowsUpdateStopped)
                     await Step("Windows Update service", delegate { return SystemActions.StopWindowsUpdate(LogSafe); });
+
+                if (State.CompactOs != Probe.CompactOsIsOn)
+                    await Step("CompactOS (last)", delegate { return SystemActions.SetCompactOs(State.CompactOs, LogSafe); });
 
                 _progress.Marquee = false;
                 _progress.Value = 100;

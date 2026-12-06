@@ -628,6 +628,18 @@ namespace ValineOS.Setup.UI
                 TextRenderer.DrawText(g, badge, _t.FontSmall, br, _t.Accent,
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
             }
+            else if (Item.Sponsor)
+            {
+                string badge = "Sponsor";
+                Size bs = TextRenderer.MeasureText(g, badge, _t.FontSmall);
+                badgeW = bs.Width + 16;
+                Rectangle br = new Rectangle(Width - badgeW - 2, (Height - 22) / 2, badgeW, 22);
+                Color bg = Color.FromArgb(220, 245, 225);
+                Color fg = Color.FromArgb(16, 124, 16);
+                Draw2.FillRounded(g, bg, br, _t.IsWindows11 ? 11 : 2);
+                TextRenderer.DrawText(g, badge, _t.FontSmall, br, fg,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
+            }
 
             int tx = box + 16;
             int tw = Width - tx - badgeW - (badgeW > 0 ? 12 : 4);

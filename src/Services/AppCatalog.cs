@@ -105,7 +105,7 @@ namespace ValineOS.Setup.Services
                 "Fast modern VPN client.", "Быстрый современный VPN-клиент.", false);
             Add(list, "KDE.KDEConnect", "KDE Connect", "KDE Connect",
                 "Connect the PC to a phone for notifications and files.", "Связь ПК с телефоном: уведомления и файлы.", false);
-            AddCustom(list, "custom.bbruntime", "BB Runtime", "BB Runtime",
+            AddCustom(list, "custom.bbruntime", "bbruntime", "bbruntime",
                 "Required runtime for 10tweaker and FlaxyIDE.", "Требуемая среда для 10tweaker и FlaxyIDE.", false, false,
                 "https://github.com/timinside/bbruntime/releases/latest/bbruntimeSetupOffline.exe", "/silent", null);
             AddCustom(list, "custom.xtweaker", "10tweaker (XTweaker) — Sponsor", "10tweaker (XTweaker) — Спонсор",

@@ -13,9 +13,15 @@ namespace ValineOS.Setup
         {
             bool dev = Has(args, "--dev") || Has(args, "--smoke");
             bool smoke = Has(args, "--smoke");
-            bool resume = Has(args, "--resume");
+            bool resume = Has(args, "--resume") || Has(args, "--ready");
             bool probeOnly = Has(args, "--probe");
+            bool prepare = Has(args, "--prepare") || (args.Length == 0);
             string lang = Value(args, "--lang");
+            if (prepare && !dev && !smoke && !probeOnly)
+            {
+                PrepareSelf();
+                return;
+            }
 
             SetDpi();
             Application.EnableVisualStyles();
@@ -30,8 +36,16 @@ namespace ValineOS.Setup
                 if (!created) { MessageBox.Show("valineOS Setup is already running.", "valineOS Setup"); return; }
                 if (!IsAdmin() && !dev)
                 {
-                    L.SetLanguage(string.IsNullOrEmpty(lang) ? "en" : lang);
-                    MessageBox.Show(L.T("admin.required"), L.T("app.name"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    try
+                    {
+                        System.Diagnostics.ProcessStartInfo psi = new System.Diagnostics.ProcessStartInfo();
+                        psi.FileName = Application.ExecutablePath;
+                        psi.Arguments = string.Join(" ", args);
+                        psi.Verb = "runas";
+                        psi.UseShellExecute = true;
+                        System.Diagnostics.Process.Start(psi);
+                    }
+                    catch { }
                     return;
                 }
 

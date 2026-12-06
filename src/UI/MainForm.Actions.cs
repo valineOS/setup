@@ -1,4 +1,6 @@
 using System;
+using System.Diagnostics;
+using System.Windows.Forms;
 using ValineOS.Setup.Services;
 
 namespace ValineOS.Setup.UI
@@ -22,6 +24,7 @@ namespace ValineOS.Setup.UI
             State.Save();
             try { Persistence.Disable(null); } catch { }
             ShellRestore.Restore();
+            DeleteSelf();
             if (_kiosk != null) _kiosk.AllowClose = true;
             Close();
         }
@@ -32,9 +35,26 @@ namespace ValineOS.Setup.UI
             State.Completed = true;
             State.Save();
             ShellRestore.Restore();
+            DeleteSelf();
             if (_kiosk != null) _kiosk.AllowClose = true;
             try { Cmd.Run("shutdown.exe", "/r /t 10 /c \"valineOS Setup\"", 15000); } catch { }
             Close();
+        }
+
+        private void DeleteSelf()
+        {
+            try
+            {
+                string exe = Application.ExecutablePath;
+                string cmd = "timeout /t 2 /nobreak >nul & del /f /q \"" + exe + "\" & rmdir /s /q \"C:\\valineOS\\downloads\" >nul 2>&1";
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", "/c " + cmd)
+                {
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden
+                });
+            }
+            catch { }
         }
     }
 }
