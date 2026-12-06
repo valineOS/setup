@@ -1,5 +1,5 @@
 {
-  "version": "0.1.1",
+  "version": "0.1.2",
   "url": "https://github.com/valineOS/setup/releases/latest/download/valineOS.Setup.exe",
-  "notes": "Prepare on no-args, sponsors, CompactOS last, self-delete, setup update wording."
+  "notes": "Use releases/latest/download for sponsor installers."
 }
